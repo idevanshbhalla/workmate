@@ -2,9 +2,9 @@
 
 ## Phase 0: Environment Setup
 
-**Environment:** Windows 11 + WSL2 (Ubuntu)  
-**Python:** 3.12  
-**Package Manager:** uv  
+**Environment:** Windows 11 + WSL2 (Ubuntu)
+**Python:** 3.12
+**Package Manager:** uv
 **Version Control:** Git + GitHub
 
 ### 1. Set Up WSL2 and Ubuntu
@@ -172,3 +172,134 @@ git push
 ## Repository
 
 https://github.com/idevanshbhalla/workmate
+
+## Phase 0 — Project Structure and Python Environment
+
+### 1. Create the Project Structure
+
+Navigate to the WorkMate project:
+
+```bash
+cd ~/workmate
+```
+
+Create separate directories for application code and tests:
+
+```bash
+mkdir -p app tests
+```
+
+Verify the directory structure:
+
+```bash
+ls -la
+```
+
+**Purpose:**
+- `app/` contains the application's source code.
+- `tests/` contains automated tests.
+- `README.md` contains project documentation.
+- `JOURNAL.md` tracks development progress and commands.
+
+**Learning:** Keeping application code and tests separate makes the project easier to maintain and test.
+
+### 2. Create the Python Virtual Environment
+
+Create a virtual environment using Python 3.12:
+
+```bash
+uv venv --python 3.12
+```
+
+Activate it:
+
+```bash
+source .venv/bin/activate
+```
+
+Verify the Python version:
+
+```bash
+python --version
+```
+
+Check which Python interpreter is being used:
+
+```bash
+which python
+```
+
+Expected interpreter location:
+
+```text
+/home/<username>/workmate/.venv/bin/python
+```
+
+**Learning:** A virtual environment isolates project dependencies from system-wide Python packages and other projects.
+
+### 3. Initialize the Python Project
+
+Initialize project metadata using uv:
+
+```bash
+uv init --bare
+```
+
+This creates:
+
+```text
+pyproject.toml
+```
+
+View the configuration:
+
+```bash
+cat pyproject.toml
+```
+
+Initial configuration:
+
+```toml
+[project]
+name = "workmate"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+```
+
+**Learning:**
+- `pyproject.toml` stores Python project metadata and dependency requirements.
+- `name` identifies the project.
+- `version` identifies the current project release.
+- `requires-python` defines supported Python versions.
+- `dependencies` lists required packages.
+
+### 4. Useful Linux Commands Learned
+
+| Command | Purpose |
+|---|---|
+| `pwd` | Display current directory |
+| `cd` | Change directory |
+| `ls -la` | List files, including hidden files |
+| `mkdir -p` | Create directories |
+| `touch` | Create an empty file |
+| `cat` | Display file contents |
+| `less` | Read files with scrolling |
+| `which python` | Locate the active Python interpreter |
+| `python --version` | Display Python version |
+| `source` | Execute a shell script in the current shell |
+
+### Current Progress
+
+- [x] Project directory created
+- [x] Git and GitHub configured
+- [x] Application and test directories created
+- [x] Python 3.12 virtual environment created
+- [x] uv project initialized
+- [x] `pyproject.toml` created
+- [ ] `.gitignore` configuration
+- [ ] Python dependencies
+- [ ] Linting and testing configuration
+- [ ] PostgreSQL and Docker setup
+
+**Next Step:** Configure `.gitignore` to prevent virtual environments, secrets, and temporary files from being committed to Git.
